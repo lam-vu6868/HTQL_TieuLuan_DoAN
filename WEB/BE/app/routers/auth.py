@@ -69,10 +69,3 @@ async def logout(
 async def me(account: Account = Depends(get_current_account)):
     return AppResponse(data=AccountOut.model_validate(account))
 
-@router.get("/_test/admin")
-def test_admin(acc = Depends(require_role(Role.MANAGER))):
-    return {"ok": True, "role": acc}
-
-@router.get("/_test/staff")
-def test_staff(acc = Depends(require_role(Role.MANAGER, Role.LECTURER))):
-    return {"ok": True, "role": acc}

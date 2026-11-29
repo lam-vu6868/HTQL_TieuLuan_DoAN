@@ -29,4 +29,4 @@
 - [x] `POST /auth/login`: trả access token trong body, đặt refresh token vào cookie httpOnly
 - [x] `POST /auth/refresh`, `POST /auth/logout`, `GET /auth/me`
 - [x] Dependency `require_role(...)` dùng cho các router sau
-- [ ] FE: `AuthContext` (access token trong `useState`), axios interceptor tự gọi refresh khi nhận 401
+- [x] FE: `AuthContext` (access token trong `useState`), axios interceptor tự gọi refresh khi nhận 401
