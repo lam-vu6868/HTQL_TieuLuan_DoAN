@@ -12,6 +12,7 @@ class Settings(BaseSettings):
     JWT_SECRET: str
     ACCESS_EXPIRE_MINUTES: int = 15
     REFRESH_EXPIRE_DAYS: int = 3
+    COOKIE_SECURE: bool = False
 
     model_config = SettingsConfigDict(
         env_file=_ENV_FILE,
