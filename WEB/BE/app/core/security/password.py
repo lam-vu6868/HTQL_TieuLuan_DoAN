@@ -1,7 +1,5 @@
 from pwdlib import PasswordHash
 
-
-# ================== PASSWORD ======================
 _password_hasher = PasswordHash.recommended()
 
 

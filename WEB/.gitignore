@@ -1,0 +1,116 @@
+# ---------- Bí mật & biến môi trường ----------
+.env
+.env.*
+!.env.example
+!.env.sample
+*.pem
+*.key
+
+# ---------- Log ----------
+*.log
+logs/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# ---------- IDE / Editor ----------
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+!.vscode/launch.json
+.idea/
+*.swp
+*.swo
+*.suo
+
+# ---------- Hệ điều hành ----------
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ============================================================
+# BACKEND - Python / FastAPI
+# ============================================================
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.eggs/
+*.egg-info/
+dist/
+build/
+
+# Môi trường ảo
+venv/
+.venv/
+env/
+ENV/
+.python-version
+
+# Cache công cụ
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+.cache/
+.tox/
+.nox/
+
+# Uploads của người dùng (đường dẫn tương đối từ ROOT)
+WEB/BE/uploads/
+WEB/BE/storage/
+WEB/BE/media/
+
+# ============================================================
+# FRONTEND - React / Vite
+# ============================================================
+node_modules/
+.pnp
+.pnp.js
+.eslintcache
+*.local
+
+# Build & cache (glob toàn repo)
+WEB/FE/dist/
+WEB/FE/dist-ssr/
+WEB/FE/build/
+WEB/FE/.vite/
+WEB/FE/.cache/
+WEB/FE/coverage/
+
+# Yarn Berry
+.yarn/cache
+.yarn/unplugged
+.yarn/build-state.yml
+.yarn/install-state.gz
+
+# ============================================================
+# DATABASE
+# ============================================================
+DB/data/
+DB/pgdata/
+postgres-data/
+pgdata/
+DB/backup/
+DB/backups/
+*.dump
+*.backup
+*.bak
+*.sqlite
+*.sqlite3
+*.db
+
+# ============================================================
+# DOCKER
+# ============================================================
+docker-compose.override.yml
+.docker/
+
+# ============================================================
+# BUILD ARTIFACTS CHUNG
+# ============================================================
+*.tsbuildinfo

@@ -25,8 +25,8 @@
 **M1 – Xác thực**
 
 - [x] Bảng `refresh_tokens` (lưu hash, hạn, `revoked`), tách khỏi bảng reset mật khẩu
-- [ ] `security.py`: hash mật khẩu, tạo/giải mã access token
-- [ ] `POST /auth/login`: trả access token trong body, đặt refresh token vào cookie httpOnly
-- [ ] `POST /auth/refresh`, `POST /auth/logout`, `GET /auth/me`
-- [ ] Dependency `require_role(...)` dùng cho các router sau
-- [ ] FE: `AuthContext` (access token trong `useState`), axios interceptor tự gọi refresh khi nhận 401
+- [x] `security.py`: hash mật khẩu, tạo/giải mã access token
+- [x] `POST /auth/login`: trả access token trong body, đặt refresh token vào cookie httpOnly
+- [x] `POST /auth/refresh`, `POST /auth/logout`, `GET /auth/me`
+- [x] Dependency `require_role(...)` dùng cho các router sau
+- [x] FE: `AuthContext` (access token trong `useState`), axios interceptor tự gọi refresh khi nhận 401
