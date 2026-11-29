@@ -4,10 +4,11 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.core.config import settings
 from app.core.database import get_db
 from app.core.security.jwt_service import get_current_account
-from app.models import Account
+from app.models import Account, Role
 from app.schemas.auth import AccountOut, AuthData, LoginRequest
 from app.schemas.response import AppResponse
 from app.services.auth import AuthService
+from app.core.security.permission import require_role
 
 router = APIRouter(prefix="/auth", tags=["auth"])
 
@@ -67,3 +68,11 @@ async def logout(
 @router.get("/me", response_model=AppResponse[AccountOut])
 async def me(account: Account = Depends(get_current_account)):
     return AppResponse(data=AccountOut.model_validate(account))
+
+@router.get("/_test/admin")
+def test_admin(acc = Depends(require_role(Role.MANAGER))):
+    return {"ok": True, "role": acc}
+
+@router.get("/_test/staff")
+def test_staff(acc = Depends(require_role(Role.MANAGER, Role.LECTURER))):
+    return {"ok": True, "role": acc}
