@@ -9,7 +9,7 @@ from app.models.enums import Role
 def require_role(*allowed_roles: Role):
     """Dependency kiểm tra vai trò.
 
-    Dùng:  account: Account = Depends(require_role(Role.ADMIN, Role.LECTURER))
+    Dùng:  account: Account = Depends(require_role(Role.MANAGER, Role.LECTURER))
     """
 
     async def _checker(account: Account = Depends(get_current_account)) -> Account:

@@ -54,7 +54,7 @@
 ### 5.2. Bạn — Hôm nay (làm theo thứ tự, hết giờ thì dừng)
 
 - [x] **M2 rút gọn:** bổ sung seed (≥ 2 lớp, ~8 SV để tạo nhóm và có số liệu đạt/không đạt, GV có chỉ tiêu, 1 đợt Đồ án, vài bài nộp mẫu), chạy lại seed không lỗi, mật khẩu test thống nhất.
-- [ ] **M3 BE:** `RegistrationService` dùng chung, tạo nhóm, hồ sơ đề tài, GV duyệt/từ chối — test qua Swagger.
+- [x] **M3 BE:** `RegistrationService` dùng chung, tạo nhóm, hồ sơ đề tài, GV duyệt/từ chối — test qua Swagger.
 - [ ] **M5 BE:** nộp/thay file, cờ nộp trễ, tải file.
 - [ ] **FE tối giản** (nhờ DeepSeek): trang đăng ký đề tài, GV duyệt, nộp bài.
 - [ ] **Bàn giao:** viết `HANDOFF.md`, chỉ rõ 1 endpoint mẫu làm trọn từ model → FE, xuất `/openapi.json`, push `dev`, khóa model & migration, nhắn đồng đội.
