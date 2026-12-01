@@ -1,3 +1,14 @@
+"""Bộ dữ liệu mẫu (Seed Data) dùng cho môi trường dev/test khi chạy `python seed.py`.
+
+Tất cả tài khoản đều dùng chung mật khẩu: `Password@123`.
+Gồm các dữ liệu sẵn có:
+- Tài khoản: 1 Quản lý (admin@bdu.edu.vn), 2 Giảng viên (gv01, gv02), 6 Sinh viên (sv01..sv06).
+- Môn học & Lớp học phần: môn ITE401 với 2 lớp — ITE401-01 (đang mở ĐK, chấm chung) và ITE401-02 (đã hết hạn ĐK, chấm riêng để test lỗi).
+- Nhóm & Hồ sơ Tiểu luận: Nhóm 1 (SV001 trưởng nhóm, SV002, SV003) đã được duyệt; SV004 làm cá nhân đang chờ duyệt.
+- Đợt & Hồ sơ Đồ án: đợt DA-2026-1 với SV005, SV006 đã duyệt (có phân công + 3 mốc nộp) và SV004 đang chờ duyệt.
+- Bài nộp & Điểm: có sẵn bài nộp đúng hạn/trễ hạn, nhận xét GV, điểm chưa công bố (Nhóm 1) và điểm đã công bố (SV006) để test UI/API.
+"""
+
 from decimal import Decimal
 
 DEFAULT_PASSWORD = "Password@123"  # chỉ dùng cho môi trường dev
