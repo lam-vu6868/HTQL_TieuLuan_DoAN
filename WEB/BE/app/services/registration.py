@@ -9,17 +9,19 @@ Vòng đời: PENDING --duyệt--> APPROVED
           PENDING --từ chối--> REJECTED --sửa, gửi lại--> PENDING
 """
 
+from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core import app_exception as ExceptionService
 from app.core.error_code import ErrorCode
 from app.models.account import Account, CourseSection, Lecturer, Student
-from app.models.enums import RegistrationType, Status
-from app.models.registration import ProjectPeriod, TopicRegistration
-from app.repositories.registration import RegistrationRepository
-from app.services.base import BaseService
 from app.models.enums import RegistrationType, Role, Status
+from app.models.registration import (
+    ProjectPeriod, SupervisorAssignment, TopicRegistration,
+)
+from app.repositories.registration import RegistrationRepository
 from app.schemas.registration import RegistrationListItem, SubmitterOut
+from app.services.base import BaseService
 
 class RegistrationService(BaseService):
     def __init__(self, db: AsyncSession):
@@ -116,6 +118,7 @@ class RegistrationService(BaseService):
         registration_id: int,
         topic_title: str,
         description: str,
+        proposed_lecturer_id: int | None = None,
     ) -> TopicRegistration:
         student = await self._get_student(account)
         reg = await self._get_registration(registration_id, lock=True)
@@ -131,6 +134,15 @@ class RegistrationService(BaseService):
                 error_code=ErrorCode.INVALID_STATUS,
             )
         self._ensure_window_open(await self._load_scope(reg))
+
+        if reg.registration_type == RegistrationType.PROJECT and proposed_lecturer_id is not None:
+            lecturer = await self.db.get(Lecturer, proposed_lecturer_id)
+            if lecturer is None:
+                raise ExceptionService.NotFoundError(
+                    "Không tìm thấy giảng viên được đề xuất!",
+                    error_code=ErrorCode.LECTURER_NOT_FOUND,
+                )
+            reg.proposed_lecturer_id = lecturer.id
 
         reg.topic_title = topic_title.strip()
         reg.description = description.strip()
@@ -168,6 +180,27 @@ class RegistrationService(BaseService):
             )
 
         if approve:
+            if reg.registration_type == RegistrationType.PROJECT:
+                existing_asg = await self.db.scalar(
+                    select(SupervisorAssignment).where(
+                        SupervisorAssignment.period_id == reg.period_id,
+                        SupervisorAssignment.student_id == reg.submitter_id,
+                    )
+                )
+                if existing_asg is not None:
+                    raise ExceptionService.ConflictError(
+                        "Sinh viên này đã có giảng viên hướng dẫn trong đợt đồ án này!",
+                        error_code=ErrorCode.SUPERVISOR_ALREADY_ASSIGNED,
+                    )
+                assignment = SupervisorAssignment(
+                    period_id=reg.period_id,
+                    student_id=reg.submitter_id,
+                    lecturer_id=lecturer.id,
+                )
+                self.db.add(assignment)
+                await self.db.flush()
+                reg.assignment_id = assignment.id
+
             reg.status = Status.APPROVED
             reg.rejection_reason = None
         else:
@@ -193,11 +226,12 @@ class RegistrationService(BaseService):
                     error_code=ErrorCode.NOT_SECTION_LECTURER,
                 )
             return
-        # PROJECT: M4 điền (GV được đề xuất / GV hướng dẫn)
-        raise ExceptionService.NotImplementedYetError(
-            "Duyệt hồ sơ Đồ án chưa được hỗ trợ!",
-            error_code=ErrorCode.NOT_IMPLEMENTED,
-        )
+        # PROJECT: chỉ giảng viên được sinh viên chọn đề xuất mới được duyệt/từ chối
+        if reg.proposed_lecturer_id != lecturer.id:
+            raise ExceptionService.ForbiddenError(
+                "Hồ sơ Đồ án này không được gửi cho bạn!",
+                error_code=ErrorCode.NOT_PROPOSED_LECTURER,
+            )
 
     # ================= nội bộ =================
     # ================= danh sách hồ sơ (dùng chung M3/M4) =================

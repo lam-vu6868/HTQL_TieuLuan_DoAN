@@ -1,3 +1,11 @@
+"""Model CSDL cho luồng Mốc nộp, Nộp báo cáo và Chấm điểm/Công bố kết quả (3 bảng).
+
+Gồm các bảng:
+- milestones (Milestone): các mốc nộp tiến độ của Đồ án gắn theo từng phân công GVHD (mỗi phân công có đúng 1 mốc cuối is_final=True).
+- submissions (Submission): bài nộp báo cáo (lưu đường dẫn file trên server, thời điểm nộp, cờ nộp trễ và nhận xét của GV). Tiểu luận để milestone_id=NULL; Đồ án gắn với milestone_id.
+- results (Result): điểm số lưu mỗi sinh viên một dòng (PK ghép registration_id + student_id), hỗ trợ cả chấm chung/riêng và trạng thái Quản lý công bố điểm.
+"""
+
 # app/models/submission.py
 from datetime import datetime
 from decimal import Decimal

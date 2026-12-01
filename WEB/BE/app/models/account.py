@@ -1,3 +1,15 @@
+"""Model CSDL cho nhóm Tài khoản, Người dùng, Token và Lớp học phần (7 bảng).
+
+Gồm các bảng:
+- accounts (Account): thông tin đăng nhập (email, password_hash, role).
+- students (Student): hồ sơ sinh viên gắn 1-1 với accounts (student_code, full_name).
+- lecturers (Lecturer): hồ sơ giảng viên gắn 1-1 với accounts (lecturer_code, full_name).
+- refresh_tokens (RefreshToken): lưu mã băm refresh token để duy trì phiên đăng nhập & thu hồi khi logout.
+- courses (Course): danh mục môn học (course_code, course_name).
+- course_sections (CourseSection): lớp học phần Tiểu luận (GV phụ trách, hạn đăng ký/nộp, sĩ số nhóm, chế độ chấm, ngưỡng đạt).
+- section_students (SectionStudent): bảng trung gian xác định sinh viên nào thuộc lớp học phần nào.
+"""
+
 from datetime import datetime
 from decimal import Decimal
 

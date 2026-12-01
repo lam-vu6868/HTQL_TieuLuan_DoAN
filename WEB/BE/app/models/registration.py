@@ -1,3 +1,13 @@
+"""Model CSDL cho luồng Đăng ký đề tài, Nhóm tiểu luận và Phân công GVHD (5 bảng).
+
+Gồm các bảng:
+- project_periods (ProjectPeriod): các đợt Đồ án tốt nghiệp theo học kỳ/năm học và thời gian mở đăng ký.
+- supervisor_assignments (SupervisorAssignment): phân công GVHD cho sinh viên trong 1 đợt Đồ án (tạo tự động khi GV duyệt; 1 SV tối đa 1 GVHD/đợt).
+- essay_groups (EssayGroup): nhóm làm Tiểu luận thuộc một lớp học phần.
+- group_members (GroupMember): thành viên nhóm Tiểu luận (ràng buộc đúng lớp, 1 SV tối đa 1 nhóm/lớp, tối đa 1 trưởng nhóm/nhóm).
+- topic_registrations (TopicRegistration): hồ sơ đăng ký đề tài dùng chung cho cả Tiểu luận (có section_id, tùy chọn group_id) và Đồ án (có period_id, proposed_lecturer_id, assignment_id).
+"""
+
 # app/models/registration.py
 from datetime import datetime
 from decimal import Decimal

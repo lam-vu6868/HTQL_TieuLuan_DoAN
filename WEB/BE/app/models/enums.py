@@ -1,3 +1,13 @@
+"""Định nghĩa các hằng số Enum dùng chung cho DB model và nghiệp vụ toàn hệ thống.
+
+Gồm 5 Enum:
+- Role: vai trò tài khoản (MANAGER, LECTURER, STUDENT).
+- GradingMode: chế độ chấm Tiểu luận (SHARED = chấm chung nhóm, INDIVIDUAL = chấm riêng từng SV).
+- RegistrationType: loại hồ sơ (ESSAY = Tiểu luận, PROJECT = Đồ án tốt nghiệp).
+- Status: trạng thái duyệt hồ sơ (DRAFT -> PENDING -> APPROVED / REJECTED).
+- PublishStatus: trạng thái công bố điểm (UNPUBLISHED, PUBLISHED).
+"""
+
 from enum import Enum
 
 
