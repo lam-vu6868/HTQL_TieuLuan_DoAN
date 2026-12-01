@@ -61,14 +61,14 @@
 
 ### 5.3. Đồng đội — T3 (1/12)
 
-- [ ] Pull `dev`, chạy BE/FE theo `HANDOFF.md`, chạy seed, đăng nhập thử 3 vai trò.
-- [ ] **M6 BE:** nhận xét, chấm điểm (chung/riêng), công bố, ngưỡng đạt, thống kê SV đạt.
-- [ ] Mốc / kế hoạch thời gian (theo quyết định ở mục "Chốt trước").
+- [x] Pull `dev`, chạy BE/FE theo `HANDOFF.md`, chạy seed, đăng nhập thử 3 vai trò.
+- [x] **M6 BE:** nhận xét, chấm điểm (chung/riêng), công bố, ngưỡng đạt, thống kê SV đạt.
+- [x] Mốc / kế hoạch thời gian (theo quyết định ở mục "Chốt trước").
 - [ ] **FE:** trang GV chấm điểm/nhận xét, trang thống kê cho quản lý.
 
 ### 5.4. Đồng đội — T4 (2/12) ban ngày
 
-- [ ] **M4 BE:** đợt mở, SV chọn GV, GV duyệt, tạo phân công GVHD (dùng lại `RegistrationService`).
+- [x] **M4 BE:** đợt mở, SV chọn GV, GV duyệt, tạo phân công GVHD (dùng lại `RegistrationService`).
 - [ ] **FE:** trang đăng ký Đồ án.
 - [ ] Phần M5/M6 chưa kịp làm hôm nay (nếu còn).
 
