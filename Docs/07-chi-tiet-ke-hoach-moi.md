@@ -48,13 +48,13 @@
 
 ### 5.1. Chốt trước khi làm (Bạn, hôm nay, 10 phút)
 
-- [ ] **Mốc/hạn nộp của Tiểu luận:** dùng chung bảng mốc với Đồ án hay lấy từ cấu hình lớp? (Hai chức năng bắt buộc "nộp định kỳ" và "quản lý thời gian theo kế hoạch" phụ thuộc chỗ này; hiện chưa ai nhận phần mốc của Tiểu luận.)
-- [ ] **Nơi lưu file nộp** (thư mục local), **dung lượng tối đa**, **định dạng cho phép**.
+- [x] **Mốc/hạn nộp của Tiểu luận:** dùng chung bảng mốc với Đồ án hay lấy từ cấu hình lớp? (Hai chức năng bắt buộc "nộp định kỳ" và "quản lý thời gian theo kế hoạch" phụ thuộc chỗ này; hiện chưa ai nhận phần mốc của Tiểu luận.)
+- [x] **Nơi lưu file nộp** (thư mục local), **dung lượng tối đa**, **định dạng cho phép**.
 
 ### 5.2. Bạn — Hôm nay (làm theo thứ tự, hết giờ thì dừng)
 
-- [ ] **M2 rút gọn:** bổ sung seed (≥ 2 lớp, ~8 SV để tạo nhóm và có số liệu đạt/không đạt, GV có chỉ tiêu, 1 đợt Đồ án, vài bài nộp mẫu), chạy lại seed không lỗi, mật khẩu test thống nhất.
-- [ ] **M3 BE:** `RegistrationService` dùng chung, tạo nhóm, hồ sơ đề tài, GV duyệt/từ chối — test qua Swagger.
+- [x] **M2 rút gọn:** bổ sung seed (≥ 2 lớp, ~8 SV để tạo nhóm và có số liệu đạt/không đạt, GV có chỉ tiêu, 1 đợt Đồ án, vài bài nộp mẫu), chạy lại seed không lỗi, mật khẩu test thống nhất.
+- [x] **M3 BE:** `RegistrationService` dùng chung, tạo nhóm, hồ sơ đề tài, GV duyệt/từ chối — test qua Swagger.
 - [ ] **M5 BE:** nộp/thay file, cờ nộp trễ, tải file.
 - [ ] **FE tối giản** (nhờ DeepSeek): trang đăng ký đề tài, GV duyệt, nộp bài.
 - [ ] **Bàn giao:** viết `HANDOFF.md`, chỉ rõ 1 endpoint mẫu làm trọn từ model → FE, xuất `/openapi.json`, push `dev`, khóa model & migration, nhắn đồng đội.
