@@ -6,7 +6,8 @@ const baseConfig = {
   baseURL: API_BASE_URL,
   withCredentials: true, // bắt buộc để trình duyệt gửi/nhận cookie refresh token
   timeout: 15000,
-  headers: { "Content-Type": "application/json" },
+  // KHÔNG set Content-Type mặc định: axios tự gắn application/json khi data là object,
+  // và để trình duyệt tự gắn multipart boundary khi data là FormData (upload file).
 };
 
 // Instance "sạch": không interceptor, dùng cho login / refresh / logout
