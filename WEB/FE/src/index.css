@@ -1,4 +1,40 @@
-/* src/index.css */
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+:root {
+  --bg: 248 250 252;
+  --surface: 255 255 255;
+  --border: 226 232 240;
+  --fg: 15 23 42;
+  --muted: 100 116 139;
+  --primary: 37 99 235;
+  --primary-hover: 29 78 216;
+  --success: 22 163 74;
+  --warning: 217 119 6;
+  --danger: 220 38 38;
+  --info: 2 132 199;
+}
+
+.dark {
+  --bg: 15 23 42; /* slate-900 */
+  --surface: 30 41 59; /* slate-800 */
+  --border: 51 65 85; /* slate-700 */
+  --fg: 241 245 249; /* slate-100 */
+  --muted: 148 163 184; /* slate-400 */
+  --primary: 59 130 246; /* sáng hơn cho nền tối */
+  --primary-hover: 96 165 250;
+  --success: 34 197 94;
+  --warning: 251 191 36;
+  --danger: 248 113 113;
+  --info: 56 189 248;
+}
+
+@layer base {
+  html {
+    font-size: 16px;
+  }
+  body {
+    @apply bg-bg text-fg font-sans antialiased;
+  }
+}
