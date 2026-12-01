@@ -27,7 +27,7 @@ from app.schemas.result import (
     ScoreSubmitIn,
     StatisticsOut,
     StudentResultOut,
-    SubmissionOut,
+    ResultSubmissionOut,
 )
 from app.services.base import BaseService
 
@@ -42,7 +42,7 @@ class ResultService(BaseService):
     # ================= bài nộp & nhận xét =================
     async def list_submissions(
         self, account: Account, registration_id: int
-    ) -> list[SubmissionOut]:
+    ) -> list[ResultSubmissionOut]:
         """Xem danh sách bài nộp của 1 hồ sơ (GV phụ trách/GVHD, SV thuộc hồ sơ, hoặc Quản lý)."""
         reg = await self._get_registration(registration_id)
 
@@ -60,7 +60,7 @@ class ResultService(BaseService):
 
         rows = await self.repo.list_submissions_by_registration(reg.id)
         return [
-            SubmissionOut(
+            ResultSubmissionOut(
                 id=sub.id,
                 registration_id=sub.registration_id,
                 milestone_id=sub.milestone_id,
@@ -82,7 +82,7 @@ class ResultService(BaseService):
 
     async def give_feedback(
         self, account: Account, submission_id: int, feedback: str
-    ) -> SubmissionOut:
+    ) -> ResultSubmissionOut:
         """GV phụ trách lớp (Tiểu luận) hoặc GVHD (Đồ án) nhận xét bài nộp."""
         lecturer = await self._get_lecturer(account)
         sub = await self.repo.get_submission(submission_id, lock=True)

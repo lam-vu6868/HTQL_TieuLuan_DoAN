@@ -3,8 +3,8 @@ services:
     image: postgres:16
     environment:
       POSTGRES_DB: httt07
-      POSTGRES_USER: admin_anh
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-httt07-dev-anh}
+      POSTGRES_USER: admin_lamvu
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-httt07-dev-vu}
     ports:
       - "127.0.0.1:5434:5432"
     volumes:
