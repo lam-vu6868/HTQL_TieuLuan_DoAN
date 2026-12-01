@@ -16,7 +16,7 @@ from app.schemas.result import (
     ScoreSubmitIn,
     StatisticsOut,
     SubmissionFeedbackIn,
-    SubmissionOut,
+    ResultSubmissionOut,
     ThresholdUpdateIn,
 )
 from app.services.result import ResultService
@@ -30,7 +30,7 @@ def get_result_service(db: AsyncSession = Depends(get_db)) -> ResultService:
 
 
 # ==================== #1: Xem bài nộp của 1 hồ sơ ====================
-@router.get("/submissions", response_model=AppResponse[list[SubmissionOut]])
+@router.get("/submissions", response_model=AppResponse[list[ResultSubmissionOut]])
 async def list_submissions(
     registration_id: int = Query(..., description="ID hồ sơ cần xem danh sách bài nộp"),
     account: Account = Depends(require_role(Role.STUDENT, Role.LECTURER, Role.MANAGER)),
@@ -42,7 +42,7 @@ async def list_submissions(
 
 
 # ==================== #2: GV nhận xét bài nộp ====================
-@router.put("/submissions/{submission_id}/feedback", response_model=AppResponse[SubmissionOut])
+@router.put("/submissions/{submission_id}/feedback", response_model=AppResponse[ResultSubmissionOut])
 async def give_feedback(
     submission_id: int,
     body: SubmissionFeedbackIn,

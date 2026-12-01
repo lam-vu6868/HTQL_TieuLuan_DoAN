@@ -15,7 +15,7 @@ class SubmissionFeedbackIn(BaseModel):
     feedback: str = Field(min_length=1, max_length=2000)
 
 
-class SubmissionOut(BaseModel):
+class ResultSubmissionOut(BaseModel):
     """Thông tin bài nộp trả cho FE (không lộ đường dẫn file nội bộ trên server)."""
 
     id: int
