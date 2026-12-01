@@ -150,6 +150,7 @@ python seed.py              # nếu cần dữ liệu mẫu
 - Backend: `https://localhost:8000`
 - Swagger UI: `https://localhost:8000/docs`
 - OpenAPI: `https://localhost:8000/openapi.json`
+- Có thể chạy lại `python seed.py` để đồng bộ lại dữ liệu mẫu sau khi test; tài khoản seed dùng mật khẩu `Password@123`.
 
 ### 3. Chạy Frontend
 

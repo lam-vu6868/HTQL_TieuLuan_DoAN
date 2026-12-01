@@ -66,6 +66,9 @@ async def logout(
 
 
 @router.get("/me", response_model=AppResponse[AccountOut])
-async def me(account: Account = Depends(get_current_account)):
-    return AppResponse(data=AccountOut.model_validate(account))
+async def me(
+    account: Account = Depends(get_current_account),
+    service: AuthService = Depends(get_auth_service),
+):
+    return AppResponse(data=await service.get_account_out(account))
 

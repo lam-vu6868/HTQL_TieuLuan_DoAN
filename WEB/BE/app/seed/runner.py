@@ -18,6 +18,8 @@ from app.seed import data
 async def _get_or_create(db: AsyncSession, model, lookup: dict, extra: dict | None = None):
     obj = await db.scalar(select(model).filter_by(**lookup))
     if obj:
+        for key, value in (extra or {}).items():
+            setattr(obj, key, value)
         return obj, False
     obj = model(**lookup, **(extra or {}))
     db.add(obj)
@@ -28,7 +30,10 @@ async def _get_or_create(db: AsyncSession, model, lookup: dict, extra: dict | No
 async def _account(db: AsyncSession, email: str, role: Role) -> Account:
     acc, _ = await _get_or_create(
         db, Account, {"email": email},
-        {"password_hash": PasswordService.hash_password(data.DEFAULT_PASSWORD), "role": role},
+        {
+            "password_hash": PasswordService.hash_password(data.DEFAULT_PASSWORD),
+            "role": role,
+        },
     )
     return acc
 
@@ -130,6 +135,7 @@ async def run_seed(db: AsyncSession) -> None:
                 "submitted_at": at(r["submitted_days"]),
                 "reviewer_id": lecturers[r["reviewer"]].id if r["reviewer"] else None,
                 "reviewed_at": at(r["reviewed_days"]),
+                "rejection_reason": r.get("rejection_reason"),
             },
         )
         regs[r["key"]] = reg
@@ -188,6 +194,7 @@ async def run_seed(db: AsyncSession) -> None:
                 "submitted_at": at(r["submitted_days"]),
                 "reviewer_id": lecturer.id if r["reviewed_days"] is not None else None,
                 "reviewed_at": at(r["reviewed_days"]),
+                "rejection_reason": r.get("rejection_reason"),
             },
         )
         regs[r["key"]] = reg
