@@ -4,7 +4,7 @@ from app.core.asyncio_compat import apply_windows_selector_loop
 from app.core.app_exception import  register_exception_handlers
 from app.schemas.response import AppResponse
 from fastapi.middleware.cors import CORSMiddleware
-from app.routers import auth, essay
+from app.routers import auth, essay, submission
 
 
 apply_windows_selector_loop()
@@ -31,4 +31,5 @@ async def health_check() -> dict[str, str]:
 
 app.include_router(auth.router)
 app.include_router(essay.router)
+app.include_router(submission.router)
 
