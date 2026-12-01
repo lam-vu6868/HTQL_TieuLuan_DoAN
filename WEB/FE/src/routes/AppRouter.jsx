@@ -4,11 +4,18 @@ import { ROUTES } from "@/constants/routes";
 import { useAuthStore } from "@/stores/authStore";
 import LoginPage from "@/pages/auth/LoginPage";
 import ForbiddenPage from "@/pages/ForbiddenPage";
-import PlaceholderPage from "@/components/PlaceholderPage";
 import AppShell from "@/components/layout/AppShell";
 import ManagerHomePage from "@/pages/manager/ManagerHomePage";
+import ManagerStatisticsPage from "@/pages/manager/ManagerStatisticsPage";
 import LecturerHomePage from "@/pages/lecturer/LecturerHomePage";
+import LecturerRegistrationsPage from "@/pages/lecturer/LecturerRegistrationsPage";
+import LecturerSubmissionsPage from "@/pages/lecturer/LecturerSubmissionsPage";
+import LecturerMilestonesPage from "@/pages/lecturer/LecturerMilestonesPage";
 import StudentHomePage from "@/pages/student/StudentHomePage";
+import StudentRegistrationsPage from "@/pages/student/StudentRegistrationsPage";
+import StudentGroupPage from "@/pages/student/StudentGroupPage";
+import StudentSubmissionsPage from "@/pages/student/StudentSubmissionsPage";
+import StudentResultPage from "@/pages/student/StudentResultPage";
 import RequireAuth from "./RequireAuth";
 import RequireRole from "./RequireRole";
 
@@ -30,26 +37,26 @@ export default function AppRouter() {
           <Route element={<RequireRole allowedRoles={[ROLES.MANAGER]} />}>
             <Route element={<AppShell />}>
               <Route path={ROUTES.MANAGER.HOME} element={<ManagerHomePage />} />
-              <Route path={ROUTES.MANAGER.STATISTICS} element={<PlaceholderPage title="Thống kê" />} />
+              <Route path={ROUTES.MANAGER.STATISTICS} element={<ManagerStatisticsPage />} />
             </Route>
           </Route>
 
           <Route element={<RequireRole allowedRoles={[ROLES.LECTURER]} />}>
             <Route element={<AppShell />}>
               <Route path={ROUTES.LECTURER.HOME} element={<LecturerHomePage />} />
-              <Route path={ROUTES.LECTURER.REGISTRATIONS} element={<PlaceholderPage title="Duyệt đề tài" />} />
-              <Route path={ROUTES.LECTURER.SUBMISSIONS} element={<PlaceholderPage title="Bài nộp & chấm điểm" />} />
-              <Route path={ROUTES.LECTURER.MILESTONES} element={<PlaceholderPage title="Mốc thời gian" />} />
+              <Route path={ROUTES.LECTURER.REGISTRATIONS} element={<LecturerRegistrationsPage />} />
+              <Route path={ROUTES.LECTURER.SUBMISSIONS} element={<LecturerSubmissionsPage />} />
+              <Route path={ROUTES.LECTURER.MILESTONES} element={<LecturerMilestonesPage />} />
             </Route>
           </Route>
 
           <Route element={<RequireRole allowedRoles={[ROLES.STUDENT]} />}>
             <Route element={<AppShell />}>
               <Route path={ROUTES.STUDENT.HOME} element={<StudentHomePage />} />
-              <Route path={ROUTES.STUDENT.REGISTRATIONS} element={<PlaceholderPage title="Đăng ký đề tài" />} />
-              <Route path={ROUTES.STUDENT.GROUP} element={<PlaceholderPage title="Nhóm của tôi" />} />
-              <Route path={ROUTES.STUDENT.SUBMISSIONS} element={<PlaceholderPage title="Nộp bài" />} />
-              <Route path={ROUTES.STUDENT.RESULT} element={<PlaceholderPage title="Kết quả" />} />
+              <Route path={ROUTES.STUDENT.REGISTRATIONS} element={<StudentRegistrationsPage />} />
+              <Route path={ROUTES.STUDENT.GROUP} element={<StudentGroupPage />} />
+              <Route path={ROUTES.STUDENT.SUBMISSIONS} element={<StudentSubmissionsPage />} />
+              <Route path={ROUTES.STUDENT.RESULT} element={<StudentResultPage />} />
             </Route>
           </Route>
         </Route>

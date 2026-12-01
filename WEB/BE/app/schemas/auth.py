@@ -21,6 +21,7 @@ class AccountOut(BaseModel):
     id: int
     email: str
     role: Role
+    full_name: str | None = None
 
 
 class AuthData(BaseModel):

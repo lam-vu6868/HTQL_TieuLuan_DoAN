@@ -24,7 +24,8 @@ function SidebarContent({ collapsed, onCloseMobile, onExpandToggle }) {
   if (!account) return null;
 
   const items = NAVIGATION[account.role] ?? [];
-  const initials = (account.email?.[0] ?? "U").toUpperCase();
+  const displayName = account.full_name || account.email;
+  const initials = (displayName?.trim()?.[0] ?? "U").toUpperCase();
 
   return (
     <div className="flex h-full flex-col">
@@ -74,8 +75,11 @@ function SidebarContent({ collapsed, onCloseMobile, onExpandToggle }) {
           </div>
           {!collapsed && (
             <div className="min-w-0 flex-1">
-              <p className="truncate text-sm font-medium">{account.email}</p>
-              <p className="truncate text-xs text-muted">{ROLE_LABELS[account.role]}</p>
+              <p className="truncate text-sm font-medium">{displayName}</p>
+              <p className="truncate text-xs text-muted">
+                {ROLE_LABELS[account.role]}
+                {account.full_name ? ` • ${account.email}` : ""}
+              </p>
             </div>
           )}
         </div>
