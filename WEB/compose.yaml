@@ -1,51 +1,70 @@
 services:
+  # ---------- CƠ SỞ DỮ LIỆU ----------
   postgres:
     image: postgres:16
     environment:
-      POSTGRES_DB: httt07
-      POSTGRES_USER: admin_lamvu
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-httt07-dev-vu}
+      # Postgres đọc 3 biến này để tạo DB + tài khoản ở lần chạy đầu tiên
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      # Cú pháp :? = bắt buộc có, thiếu thì compose dừng và in thông báo lỗi
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Thiếu POSTGRES_PASSWORD trong .env}
     ports:
-      - "127.0.0.1:5434:5432"
+      # Gắn 127.0.0.1 = chỉ máy bạn truy cập được, máy khác trong mạng LAN thì không
+      # Định dạng: <cổng máy host>:<cổng trong container>
+      - "127.0.0.1:${POSTGRES_HOST_PORT}:5432"
     volumes:
+      # Lưu dữ liệu bền vững: tắt/xóa container vẫn còn dữ liệu
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U admin_lamvu -d httt07"]
-      interval: 5s
-      timeout: 5s
-      retries: 10
+      # Kiểm tra Postgres đã sẵn sàng nhận kết nối chưa
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 5s # kiểm tra mỗi 5 giây
+      timeout: 5s # quá 5 giây không phản hồi = lần kiểm tra thất bại
+      retries: 10 # thất bại 10 lần liên tiếp = đánh dấu unhealthy
 
+  # ---------- BACKEND (FastAPI) ----------
   be:
     build:
-      context: ./BE
+      context: ./BE # thư mục chứa mã nguồn BE
       dockerfile: Dockerfile
     depends_on:
       postgres:
+        # Chỉ khởi động BE khi Postgres đã healthy (không chỉ "đã bật")
         condition: service_healthy
     environment:
-      DATABASE_URL: postgresql+psycopg://admin_lamvu:${POSTGRES_PASSWORD:-httt07-dev-vu}@postgres:5432/httt07
-      FE_URL: http://localhost:5173
-      JWT_SECRET: ${JWT_SECRET:-httt07-docker-dev-secret-change-me}
-      ACCESS_EXPIRE_MINUTES: 15
-      REFRESH_EXPIRE_DAYS: 3
-      COOKIE_SECURE: "False"
+      # Trong mạng Docker, gọi DB bằng tên service `postgres` và cổng 5432 (không phải 127.0.0.1:5434)
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}
+      # Địa chỉ FE, dùng cho cấu hình CORS (cho phép FE gọi API)
+      FE_URL: http://localhost:${FE_PORT}
+      JWT_SECRET: ${JWT_SECRET:?Thiếu JWT_SECRET trong .env}
+      ACCESS_EXPIRE_MINUTES: ${ACCESS_EXPIRE_MINUTES}
+      REFRESH_EXPIRE_DAYS: ${REFRESH_EXPIRE_DAYS}
+      COOKIE_SECURE: ${COOKIE_SECURE}
+      # Thư mục lưu file sinh viên nộp bài (tương đối so với /app)
       UPLOAD_DIR: uploads
     ports:
-      - "8000:8000"
+      - "${BE_PORT}:8000" # <cổng máy>:<cổng container>
     volumes:
+      # Giữ file bài nộp khi container bị tạo lại
       - be_uploads:/app/uploads
 
+  # ---------- FRONTEND (React + Vite, phục vụ bằng nginx) ----------
   fe:
     build:
       context: ./FE
       dockerfile: Dockerfile
       args:
-        VITE_API_URL: http://localhost:8000
+        # Địa chỉ API được "nướng" vào bản build lúc build image.
+        # Đổi BE_PORT thì phải build lại FE: docker compose up --build
+        # Dùng localhost vì trình duyệt (trên máy bạn) mới là nơi gọi API
+        VITE_API_URL: http://localhost:${BE_PORT}
     depends_on:
       - be
     ports:
-      - "5173:80"
+      - "${FE_PORT}:80" # nginx trong container chạy cổng 80
 
+# Volume do Docker quản lý, tồn tại độc lập với container
+# Xóa sạch dữ liệu: docker compose down -v
 volumes:
-  postgres_data:
-  be_uploads:
+  postgres_data: # dữ liệu Postgres
+  be_uploads: # file bài nộp
