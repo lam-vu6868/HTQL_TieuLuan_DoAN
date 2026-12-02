@@ -2,7 +2,8 @@
 
 Tất cả tài khoản đều dùng chung mật khẩu: `Password@123`.
 Gồm các dữ liệu sẵn có:
-- Tài khoản: 1 Quản lý (admin@bdu.edu.vn), 4 Giảng viên (gv01..gv04), 12 Sinh viên (sv01..sv12).
+- Tài khoản: 1 Quản lý (admin@bdu.edu.vn), 4 Giảng viên (gv01..gv04), 15 Sinh viên (sv01..sv15).
+  + SV013, SV014 (thuộc ITE401-01) và SV015 (thuộc ITE401-03) là sinh viên tự do (chưa có nhóm, chưa đăng ký) để test thêm thành viên vào nhóm.
 - Môn học & Lớp học phần: môn ITE401 với 3 lớp (ngưỡng đạt đều là 4.00):
   + ITE401-01 (GV001, đang mở ĐK, chấm chung SHARED)
   + ITE401-02 (GV002, đã hết hạn ĐK, chấm riêng INDIVIDUAL — để test lỗi hết hạn)
@@ -39,6 +40,9 @@ STUDENTS = [
     {"email": "sv10@student.bdu.edu.vn", "student_code": "SV010", "full_name": "Phan Thị Mai"},
     {"email": "sv11@student.bdu.edu.vn", "student_code": "SV011", "full_name": "Đỗ Minh Khôi"},
     {"email": "sv12@student.bdu.edu.vn", "student_code": "SV012", "full_name": "Vũ Thị Hương"},
+    {"email": "sv13@student.bdu.edu.vn", "student_code": "SV013", "full_name": "Ngô Minh Tuấn"},
+    {"email": "sv14@student.bdu.edu.vn", "student_code": "SV014", "full_name": "Dương Thị Ngọc"},
+    {"email": "sv15@student.bdu.edu.vn", "student_code": "SV015", "full_name": "Trịnh Văn Khoa"},
 ]
 
 COURSE = {"course_code": "ITE401", "course_name": "Tiểu luận chuyên ngành CNTT"}
@@ -57,7 +61,7 @@ SECTIONS = [
         "max_members": 3,
         "grading_mode": "SHARED",
         "pass_threshold": Decimal("4.00"),
-        "students": ["SV001", "SV002", "SV003", "SV004", "SV006"],
+        "students": ["SV001", "SV002", "SV003", "SV004", "SV006", "SV013", "SV014"],
     },
     {   # Lớp đã hết hạn đăng ký, chấm riêng: để test lỗi "hết hạn đăng ký"
         "section_code": "ITE401-02",
@@ -85,7 +89,7 @@ SECTIONS = [
         "max_members": 3,
         "grading_mode": "INDIVIDUAL",
         "pass_threshold": Decimal("4.00"),
-        "students": ["SV007", "SV008", "SV009", "SV010", "SV011", "SV012"],
+        "students": ["SV007", "SV008", "SV009", "SV010", "SV011", "SV012", "SV015"],
     },
 ]
 

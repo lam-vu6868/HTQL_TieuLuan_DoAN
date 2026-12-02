@@ -8,6 +8,10 @@ import fs from "node:fs"
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
 
+const keyPath = path.resolve(__dirname, "./cert/localhost+2-key.pem")
+const certPath = path.resolve(__dirname, "./cert/localhost+2.pem")
+const hasLocalCert = fs.existsSync(keyPath) && fs.existsSync(certPath)
+
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react()],
@@ -16,12 +20,16 @@ export default defineConfig({
       '@': path.resolve(__dirname, './src'),
     },
   },
-  //  Cấu hình chạy https với file pem (mkcert)
-  server:{
-    port:5173,
-    https:{
-      key: fs.readFileSync("./cert/localhost+2-key.pem"),
-      cert: fs.readFileSync("./cert/localhost+2.pem")
-    }
-  }
+  // Chỉ bật HTTPS local khi có sẵn cert mkcert (tránh lỗi khi build trong Docker)
+  server: {
+    port: 5173,
+    ...(hasLocalCert
+      ? {
+          https: {
+            key: fs.readFileSync(keyPath),
+            cert: fs.readFileSync(certPath),
+          },
+        }
+      : {}),
+  },
 })
