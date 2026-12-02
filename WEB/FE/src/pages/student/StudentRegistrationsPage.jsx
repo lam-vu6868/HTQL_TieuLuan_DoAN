@@ -313,6 +313,21 @@ export default function StudentRegistrationsPage() {
                       render: (r) => r.group_name ?? "Cá nhân",
                     },
                     {
+                      key: "submitter",
+                      header: "Trưởng nhóm / SV",
+                      render: (r) =>
+                        r.submitter ? (
+                          <div className="flex flex-wrap items-center gap-2">
+                            <span className="text-fg">
+                              {r.submitter.student_code} — {r.submitter.full_name}
+                            </span>
+                            {r.group_name && <Badge tone="info">Trưởng nhóm</Badge>}
+                          </div>
+                        ) : (
+                          "—"
+                        ),
+                    },
+                    {
                       key: "status",
                       header: "Trạng thái",
                       render: (r) => <StatusBadge status={r.status} />,

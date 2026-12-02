@@ -9,7 +9,43 @@ services:
       - "127.0.0.1:5434:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U admin_lamvu -d httt07"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  be:
+    build:
+      context: ./BE
+      dockerfile: Dockerfile
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql+psycopg://admin_lamvu:${POSTGRES_PASSWORD:-httt07-dev-vu}@postgres:5432/httt07
+      FE_URL: http://localhost:5173
+      JWT_SECRET: ${JWT_SECRET:-httt07-docker-dev-secret-change-me}
+      ACCESS_EXPIRE_MINUTES: 15
+      REFRESH_EXPIRE_DAYS: 3
+      COOKIE_SECURE: "False"
+      UPLOAD_DIR: uploads
+    ports:
+      - "8000:8000"
+    volumes:
+      - be_uploads:/app/uploads
+
+  fe:
+    build:
+      context: ./FE
+      dockerfile: Dockerfile
+      args:
+        VITE_API_URL: http://localhost:8000
+    depends_on:
+      - be
+    ports:
+      - "5173:80"
 
 volumes:
   postgres_data:
-
+  be_uploads:
