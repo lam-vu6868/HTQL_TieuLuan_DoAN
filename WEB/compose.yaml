@@ -1,6 +1,6 @@
 services:
   # ---------- CƠ SỞ DỮ LIỆU ----------
-  postgres:
+  qlda_db:
     image: postgres:16
     environment:
       # Postgres đọc 3 biến này để tạo DB + tài khoản ở lần chạy đầu tiên
@@ -23,12 +23,12 @@ services:
       retries: 10 # thất bại 10 lần liên tiếp = đánh dấu unhealthy
 
   # ---------- BACKEND (FastAPI) ----------
-  be:
+  qlda_be:
     build:
       context: ./BE # thư mục chứa mã nguồn BE
       dockerfile: Dockerfile
     depends_on:
-      postgres:
+      qlda_db:
         # Chỉ khởi động BE khi Postgres đã healthy (không chỉ "đã bật")
         condition: service_healthy
     environment:
@@ -49,7 +49,7 @@ services:
       - be_uploads:/app/uploads
 
   # ---------- FRONTEND (React + Vite, phục vụ bằng nginx) ----------
-  fe:
+  qlda_fe:
     build:
       context: ./FE
       dockerfile: Dockerfile
@@ -59,7 +59,7 @@ services:
         # Dùng localhost vì trình duyệt (trên máy bạn) mới là nơi gọi API
         VITE_API_URL: http://localhost:${BE_PORT}
     depends_on:
-      - be
+      - qlda_be
     ports:
       - "${FE_PORT}:80" # nginx trong container chạy cổng 80
 
