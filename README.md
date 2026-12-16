@@ -2,6 +2,8 @@
 
 # 🎓 HTTT07 — Quản lý Đề tài Tiểu luận & Đồ án tốt nghiệp
 
+## Tên đề tài: Xây dựng hệ thống hỗ trợ quản lý Tiểu Luận, Đồ Án cho sinh viên ngành CNTT trường Đại học Bình Dương sử dụng công nghệ ReactJS và FastAPI
+
 **Đồ án môn Ứng dụng hướng đối tượng** · Trường Đại học Bình Dương
 
 ![React](https://img.shields.io/badge/FE-React%2019%20%2B%20Vite-61DAFB?logo=react&logoColor=white)

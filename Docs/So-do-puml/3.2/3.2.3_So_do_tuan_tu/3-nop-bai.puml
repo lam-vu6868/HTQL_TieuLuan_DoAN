@@ -1,0 +1,34 @@
+@startuml
+skinparam sequence {
+  ParticipantBackgroundColor #D9E2F3
+  ParticipantBorderColor #000000
+  ArrowColor #000000
+  LifeLineBorderColor #000000
+}
+
+actor "Sinh viên /\nTrưởng nhóm" as SV
+participant "Giao diện\n(ReactJS)" as UI
+participant "API\n(Router)" as API
+participant "Submission\nService" as SS
+participant "File\nStorage" as FS
+database "CSDL\n(qua Repo)" as DB
+
+SV -> UI : 1. Chọn mục nộp và file
+UI -> API : 2. POST /submissions
+API -> SS : 3. submit()
+SS -> DB : 4. Lấy và khóa hồ sơ
+DB --> SS : 5. Hồ sơ
+SS -> SS : 6. Kiểm tra quyền, hạn, chưa có điểm
+SS -> FS : 7. save(file)
+FS -> FS : 8. Kiểm tra định dạng, 20 MB
+FS --> SS : 9. Đường dẫn file
+SS -> DB : 10. Thêm / cập nhật Submission, commit
+
+alt Thay file cũ
+  SS -> FS : 10.1 delete(file cũ)
+end
+
+SS --> API : 11. Bài nộp (is_late)
+API --> UI : 12. Thành công
+UI --> SV : 13. Hiển thị thời điểm nộp
+@enduml

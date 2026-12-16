@@ -1,0 +1,24 @@
+
+@startuml uc3
+left to right direction
+skinparam dpi 200
+skinparam shadowing false
+skinparam monochrome true
+actor "Giảng viên" as GV
+actor "Quản lý" as QL
+actor "Sinh viên" as SV
+rectangle "Chấm điểm và công bố" {
+  usecase "Nhận xét bài nộp" as N
+  usecase "Nhập / sửa điểm" as C
+  usecase "Chỉnh ngưỡng đạt\n(Đồ án)" as T
+  usecase "Xem hồ sơ chờ công bố" as X
+  usecase "Công bố điểm" as P
+  usecase "Xem điểm đã công bố" as V
+}
+GV -- N
+GV -- C
+GV -- T
+X -- QL
+P -- QL
+SV -- V
+@enduml

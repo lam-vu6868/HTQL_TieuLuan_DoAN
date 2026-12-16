@@ -1,0 +1,42 @@
+@startuml
+skinparam swimlane {
+  BorderColor #000000
+  TitleBackgroundColor #D9E2F3
+}
+skinparam activity {
+  BackgroundColor #FFFFFF
+  BorderColor #000000
+  DiamondBackgroundColor #FFF2CC
+  DiamondBorderColor #000000
+}
+
+|Giảng viên|
+start
+:Tải bài, nhận xét;
+:Nhập điểm;
+
+|Hệ thống|
+if (Điểm từ 0-10,\nchưa công bố?) then (Không)
+  :Báo lỗi;
+  |Giảng viên|
+  :Nhập lại điểm;
+  stop
+else (Có)
+  |Hệ thống|
+  :Lưu điểm\n(Chưa công bố);
+  if (Đủ điểm mọi\nthành viên?) then (Chưa)
+    |Giảng viên|
+    :Chấm bổ sung;
+    :Nhập điểm;
+    stop
+  else (Đủ)
+    |Quản lý / Sinh viên|
+    :Quản lý công bố điểm;
+    |Hệ thống|
+    :Chuyển Đã công bố,\nkhóa điểm;
+    |Quản lý / Sinh viên|
+    :Sinh viên xem điểm;
+    stop
+  endif
+endif
+@enduml

@@ -1,0 +1,57 @@
+@startuml
+hide circle
+skinparam linetype polyline
+skinparam shadowing false
+
+entity "Project_period" as project_periods {
+  * id <<PK>>
+  --
+  * period_code
+  * period_name
+  * semester
+  * academic_year
+  * registration_start_at
+  * registration_deadline
+}
+entity "Supervisor_assignment" as supervisor_assignments {
+  * id <<PK>>
+}
+entity "Topic_registration" as topic_registrations {
+  * id <<PK>>
+  --
+  * registration_type
+  * topic_title
+  * description
+  * status
+  pass_threshold
+  * submit_count
+  submitted_at
+  reviewed_at
+  rejection_reason
+}
+
+entity "Student" as students <<external>> {
+  * id <<PK>>
+}
+entity "Lecturer" as lecturers <<external>> {
+  * id <<PK>>
+}
+entity "Course_section" as course_sections <<external>> {
+  * id <<PK>>
+}
+entity "Essay_group" as essay_groups <<external>> {
+  * id <<PK>>
+}
+
+project_periods ||--o{ supervisor_assignments : "có phân công"
+students ||--o{ supervisor_assignments : "được hướng dẫn"
+lecturers ||--o{ supervisor_assignments : "hướng dẫn"
+
+students ||--o{ topic_registrations : "gửi"
+course_sections |o--o{ topic_registrations : "Tiểu luận"
+essay_groups |o--o{ topic_registrations : "của nhóm"
+project_periods |o--o{ topic_registrations : "Đồ án"
+lecturers |o--o{ topic_registrations : "được đề xuất"
+lecturers |o--o{ topic_registrations : "duyệt"
+supervisor_assignments |o--o{ topic_registrations : "tạo ra khi duyệt"
+@enduml
