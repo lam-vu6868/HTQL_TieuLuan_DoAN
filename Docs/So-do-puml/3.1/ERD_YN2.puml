@@ -1,0 +1,56 @@
+@startuml
+hide circle
+skinparam linetype polyline
+skinparam shadowing false
+
+entity "Course" as courses {
+  * id <<PK>>
+  --
+  * course_code
+  * course_name
+}
+entity "Course_section" as course_sections {
+  * id <<PK>>
+  --
+  * section_code
+  * semester
+  * academic_year
+  registration_start_at
+  registration_deadline
+  submission_deadline
+  * min_members
+  * max_members
+  * grading_mode
+  * pass_threshold
+}
+entity "Section_student" as section_students {
+  * section_id <<PK>>
+  * student_id <<PK>>
+}
+entity "Essay_group" as essay_groups {
+  * id <<PK>>
+  --
+  * group_name
+}
+entity "Group_member" as group_members {
+  * group_id <<PK>>
+  * student_id <<PK>>
+  --
+  * is_leader
+}
+
+entity "Student" as students <<external>> {
+  * id <<PK>>
+}
+entity "Lecturer" as lecturers <<external>> {
+  * id <<PK>>
+}
+
+courses ||--o{ course_sections : "mở lớp"
+lecturers ||--o{ course_sections : "phụ trách"
+course_sections ||--o{ section_students : "gồm"
+students ||--o{ section_students : "học"
+course_sections ||--o{ essay_groups : "có nhóm"
+essay_groups ||--o{ group_members : "gồm"
+section_students ||--o{ group_members : "tham gia"
+@enduml
