@@ -4,7 +4,7 @@ Cách chạy (từ thư mục WEB/BE, đã bật venv):
     python tests/test_milestone_flow.py
 
 Tính năng:
-- Tự phát hiện server tại https://localhost:8000; nếu chưa bật sẽ tự khởi động uvicorn tạm thời.
+- Gọi backend Docker qua HTTP, dùng cổng BE_PORT trong WEB/.env.
 - Tự dọn sạch mọi mốc test (`sequence_no >= 4`) trước & sau khi chạy để DB luôn sạch.
 """
 
@@ -12,11 +12,7 @@ from __future__ import annotations
 
 import asyncio
 import json
-import os
-import ssl
-import subprocess
 import sys
-import time
 import urllib.error
 import urllib.request
 from datetime import datetime, timedelta, timezone
@@ -26,6 +22,7 @@ BE_DIR = Path(__file__).resolve().parents[1]
 if str(BE_DIR) not in sys.path:
     sys.path.insert(0, str(BE_DIR))
 
+from docker_test_support import BASE_URL, ensure_backend_is_ready  # noqa: E402
 from app.core.asyncio_compat import apply_windows_selector_loop
 
 apply_windows_selector_loop()
@@ -37,10 +34,6 @@ from app.models.account import Student  # noqa: E402
 from app.models.registration import SupervisorAssignment  # noqa: E402
 from app.models.submission import Milestone  # noqa: E402
 from app.seed import data as seed_data  # noqa: E402
-
-BASE_URL = os.environ.get("TEST_BASE_URL", "https://localhost:8000")
-SSL_CTX = ssl._create_unverified_context()
-
 
 def http_request(
     method: str,
@@ -61,7 +54,7 @@ def http_request(
 
     req = urllib.request.Request(url, data=payload, headers=headers, method=method)
     try:
-        with urllib.request.urlopen(req, context=SSL_CTX, timeout=10) as resp:
+        with urllib.request.urlopen(req, timeout=10) as resp:
             raw = resp.read().decode("utf-8")
             return resp.status, json.loads(raw) if raw else {}
     except urllib.error.HTTPError as exc:
@@ -71,49 +64,6 @@ def http_request(
         except json.JSONDecodeError:
             parsed = {"raw": raw}
         return exc.code, parsed
-
-
-def is_server_up() -> bool:
-    try:
-        status, data = http_request("GET", "/health")
-        return status == 200 and data.get("status") == "ok"
-    except Exception:
-        return False
-
-
-def start_temp_server() -> subprocess.Popen:
-    cert_file = BE_DIR / "cert" / "localhost+2.pem"
-    key_file = BE_DIR / "cert" / "localhost+2-key.pem"
-    cmd = [
-        sys.executable,
-        "-m",
-        "uvicorn",
-        "main:app",
-        "--host",
-        "localhost",
-        "--port",
-        "8000",
-        "--ssl-keyfile",
-        str(key_file),
-        "--ssl-certfile",
-        str(cert_file),
-    ]
-    proc = subprocess.Popen(
-        cmd,
-        cwd=str(BE_DIR),
-        stdout=subprocess.PIPE,
-        stderr=subprocess.STDOUT,
-    )
-    deadline = time.time() + 15
-    while time.time() < deadline:
-        if proc.poll() is not None:
-            output = proc.stdout.read().decode("utf-8", errors="replace") if proc.stdout else ""
-            raise RuntimeError(f"Server thoát sớm với mã {proc.returncode}:\n{output}")
-        if is_server_up():
-            return proc
-        time.sleep(0.4)
-    proc.terminate()
-    raise RuntimeError("Hết thời gian chờ server khởi động tại https://localhost:8000")
 
 
 async def load_and_clean_seed_state() -> dict[str, int]:
@@ -351,25 +301,12 @@ def run_all_tests(ids: dict[str, int]) -> None:
 
 
 def main() -> None:
-    proc: subprocess.Popen | None = None
+    ensure_backend_is_ready()
+    print(f"[INFO] Backend Docker san sang tai {BASE_URL}")
     try:
         ids = asyncio.run(load_and_clean_seed_state())
-        if is_server_up():
-            print(f"[INFO] Phat hien server dang chay tai {BASE_URL}")
-        else:
-            print(f"[INFO] Chua thay server, dang tu khoi dong uvicorn tai {BASE_URL}...")
-            proc = start_temp_server()
-            print("[INFO] Server da san sang!")
-
         run_all_tests(ids)
     finally:
-        if proc is not None:
-            proc.terminate()
-            try:
-                proc.wait(timeout=5)
-            except subprocess.TimeoutExpired:
-                proc.kill()
-            print("[INFO] Da tat server tam thoi.")
         try:
             asyncio.run(load_and_clean_seed_state())
             print("[INFO] Da don sach du lieu test M5.")

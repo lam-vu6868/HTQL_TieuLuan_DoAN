@@ -2,16 +2,14 @@
 
 Cách chạy (từ thư mục WEB/BE, đã bật venv):
     python tests/test_auth_flow.py
+
+Yêu cầu các service Docker đang chạy.
 """
 
 from __future__ import annotations
 
 import json
-import os
-import ssl
-import subprocess
 import sys
-import time
 import urllib.error
 import urllib.request
 from http.cookies import SimpleCookie
@@ -21,10 +19,8 @@ BE_DIR = Path(__file__).resolve().parents[1]
 if str(BE_DIR) not in sys.path:
     sys.path.insert(0, str(BE_DIR))
 
+from docker_test_support import BASE_URL, ensure_backend_is_ready  # noqa: E402
 from app.seed import data as seed_data  # noqa: E402
-
-BASE_URL = os.environ.get("TEST_BASE_URL", "https://localhost:8000")
-SSL_CTX = ssl._create_unverified_context()
 
 
 def http_call(
@@ -49,7 +45,7 @@ def http_call(
 
     req = urllib.request.Request(url, data=payload, headers=headers, method=method)
     try:
-        with urllib.request.urlopen(req, context=SSL_CTX, timeout=10) as resp:
+        with urllib.request.urlopen(req, timeout=10) as resp:
             raw = resp.read().decode("utf-8")
             hdrs = {k.lower(): v for k, v in resp.headers.items()}
             return resp.status, (json.loads(raw) if raw else {}), hdrs
@@ -72,49 +68,6 @@ def extract_refresh_cookie(headers: dict[str, str]) -> str | None:
     jar.load(set_cookie)
     morsel = jar.get("refresh_token")
     return morsel.value if morsel else None
-
-
-def is_server_up() -> bool:
-    try:
-        st, data, _ = http_call("GET", "/health")
-        return st == 200 and data.get("status") == "ok"
-    except Exception:
-        return False
-
-
-def start_temp_server() -> subprocess.Popen:
-    cert_file = BE_DIR / "cert" / "localhost+2.pem"
-    key_file = BE_DIR / "cert" / "localhost+2-key.pem"
-    cmd = [
-        sys.executable,
-        "-m",
-        "uvicorn",
-        "main:app",
-        "--host",
-        "localhost",
-        "--port",
-        "8000",
-        "--ssl-keyfile",
-        str(key_file),
-        "--ssl-certfile",
-        str(cert_file),
-    ]
-    proc = subprocess.Popen(
-        cmd,
-        cwd=str(BE_DIR),
-        stdout=subprocess.PIPE,
-        stderr=subprocess.STDOUT,
-    )
-    deadline = time.time() + 15
-    while time.time() < deadline:
-        if proc.poll() is not None:
-            output = proc.stdout.read().decode("utf-8", errors="replace") if proc.stdout else ""
-            raise RuntimeError(f"Server thoát sớm với mã {proc.returncode}:\n{output}")
-        if is_server_up():
-            return proc
-        time.sleep(0.4)
-    proc.terminate()
-    raise RuntimeError("Hết thời gian chờ server khởi động tại https://localhost:8000")
 
 
 def run_all_tests() -> None:
@@ -279,24 +232,9 @@ def run_all_tests() -> None:
 
 
 def main() -> None:
-    proc: subprocess.Popen | None = None
-    try:
-        if is_server_up():
-            print(f"[INFO] Phat hien server dang chay tai {BASE_URL}")
-        else:
-            print(f"[INFO] Chua thay server, dang tu khoi dong uvicorn tai {BASE_URL}...")
-            proc = start_temp_server()
-            print("[INFO] Server da san sang!")
-
-        run_all_tests()
-    finally:
-        if proc is not None:
-            proc.terminate()
-            try:
-                proc.wait(timeout=5)
-            except subprocess.TimeoutExpired:
-                proc.kill()
-            print("[INFO] Da tat server tam thoi.")
+    ensure_backend_is_ready()
+    print(f"[INFO] Backend Docker san sang tai {BASE_URL}")
+    run_all_tests()
 
 
 if __name__ == "__main__":
