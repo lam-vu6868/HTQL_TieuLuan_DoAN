@@ -15,7 +15,7 @@ class Settings(BaseSettings):
     COOKIE_SECURE: bool = False
 
     UPLOAD_DIR: str = "uploads"
-    MAX_UPLOAD_MB: int = 20
+    MAX_UPLOAD_MB: int = 10
     ALLOWED_EXTENSIONS: str = "pdf,doc,docx,zip,rar,pptx"
 
 
