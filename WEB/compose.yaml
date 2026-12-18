@@ -32,8 +32,8 @@ services:
         # Chỉ khởi động BE khi Postgres đã healthy (không chỉ "đã bật")
         condition: service_healthy
     environment:
-      # Trong mạng Docker, gọi DB bằng tên service `postgres` và cổng 5432 (không phải 127.0.0.1:5434)
-      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}
+      # Trong mạng Docker, gọi DB bằng tên service bên trên và cổng 5432 (không phải 127.0.0.1:5434)
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER}:${POSTGRES_PASSWORD}@qlda_db:5432/${POSTGRES_DB}
       # Địa chỉ FE, dùng cho cấu hình CORS (cho phép FE gọi API)
       FE_URL: http://localhost:${FE_PORT}
       JWT_SECRET: ${JWT_SECRET:?Thiếu JWT_SECRET trong .env}
