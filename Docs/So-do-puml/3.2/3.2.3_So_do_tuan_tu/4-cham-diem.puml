@@ -1,0 +1,36 @@
+@startuml
+skinparam sequence {
+  ParticipantBackgroundColor #D9E2F3
+  ParticipantBorderColor #000000
+  ArrowColor #000000
+  LifeLineBorderColor #000000
+}
+
+actor "Giảng viên" as GV
+participant "Giao diện\n(ReactJS)" as UI
+participant "API\n(Router)" as API
+participant "Result\nService" as RS
+participant "Repository" as Repo
+database "CSDL\n(PostgreSQL)" as DB
+
+GV -> UI : 1. Nhập điểm, bấm Lưu
+UI -> API : 2. PUT .../{id}/scores
+API -> RS : 3. submit_scores()
+RS -> Repo : 4. Lấy hồ sơ (khóa), điểm cũ
+Repo -> DB : 5. SELECT
+DB --> Repo : 6. Dữ liệu
+Repo --> RS : 7. Dữ liệu
+RS -> RS : 8. Kiểm tra quyền, APPROVED
+
+alt Chưa công bố
+  RS -> RS : 9a.1 Xác định điểm từng sinh viên
+  RS -> Repo : 9a.2 upsert_result()
+  Repo -> DB : 9a.3 commit (UNPUBLISHED)
+  Repo --> RS : 9a.4 Bảng điểm
+  RS --> API : 9a.5 Bảng điểm
+  API --> UI : 9a.6 Hiển thị điểm
+else Đã công bố
+  RS --> API : 9b.1 409: điểm đã khóa
+  API --> UI : 9b.2 Thông báo lỗi
+end
+@enduml
