@@ -1,0 +1,87 @@
+@startuml
+left to right direction
+skinparam classAttributeIconSize 0
+skinparam class {
+  BackgroundColor #FFFFFF
+  HeaderBackgroundColor #D9E2F3
+  BorderColor #000000
+  ArrowColor #000000
+}
+
+class BaseService {
+  # db : AsyncSession
+  # _commit()
+  # _now()
+}
+
+class SectionService {
+  + list_for_user()
+  + update_config()
+}
+
+class GroupService {
+  + create_group()
+  + lookup_candidate()
+  + add_member()
+  + get_my_group()
+}
+
+class ProjectService {
+  + submit_project()
+  + list_registrations()
+  + list_assignments()
+}
+
+class MilestoneService {
+  + list_milestones()
+  + create_milestone()
+  + update_milestone()
+  + delete_milestone()
+}
+
+class RegistrationService {
+  + submit_essay()
+  + resubmit()
+  + approve(), reject()
+  + list_registrations()
+}
+
+class SubmissionService {
+  + submit()
+  + list_slots()
+  + get_download()
+}
+
+class ResultService {
+  + give_feedback()
+  + submit_scores()
+  + publish_results()
+  + get_statistics()
+}
+
+class SectionRepository
+class GroupRepository
+class ProjectRepository
+class MilestoneRepository
+class RegistrationRepository
+class SubmissionRepository
+class ResultRepository
+class FileStorage
+
+BaseService <|-- SectionService
+BaseService <|-- GroupService
+BaseService <|-- ProjectService
+BaseService <|-- MilestoneService
+BaseService <|-- RegistrationService
+BaseService <|-- SubmissionService
+BaseService <|-- ResultService
+
+SectionService ..> SectionRepository
+GroupService ..> GroupRepository
+ProjectService ..> ProjectRepository
+MilestoneService ..> MilestoneRepository
+RegistrationService ..> RegistrationRepository
+SubmissionService ..> SubmissionRepository
+SubmissionService ..> FileStorage
+ResultService ..> ResultRepository
+@enduml

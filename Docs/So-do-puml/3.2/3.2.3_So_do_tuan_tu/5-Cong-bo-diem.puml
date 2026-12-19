@@ -1,0 +1,34 @@
+@startuml
+skinparam sequence {
+  ParticipantBackgroundColor #D9E2F3
+  ParticipantBorderColor #000000
+  ArrowColor #000000
+  LifeLineBorderColor #000000
+}
+
+actor "Quản lý" as QL
+participant "Giao diện\n(ReactJS)" as UI
+participant "API\n(Router)" as API
+participant "Result\nService" as RS
+participant "Repository" as Repo
+database "CSDL\n(PostgreSQL)" as DB
+
+QL -> UI : 1. Chọn hồ sơ, bấm Công bố
+UI -> API : 2. POST .../{id}/publish
+API -> RS : 3. publish_results()
+RS -> Repo : 4. Lấy hồ sơ, thành viên, điểm
+Repo -> DB : 5. SELECT
+DB --> Repo : 6. Dữ liệu
+Repo --> RS : 7. Dữ liệu
+
+alt Đủ điểm và chưa công bố
+  RS -> RS : 8a.1 Đặt PUBLISHED
+  RS -> DB : 8a.2 commit
+  DB --> RS : 8a.3 Kết quả đã công bố
+  RS --> API : 8a.4 Kết quả đã công bố
+  API --> UI : 8a.5 Thông báo thành công
+else Thiếu điểm hoặc đã công bố
+  RS --> API : 8b.1 409 Conflict
+  API --> UI : 8b.2 Thông báo lỗi
+end
+@enduml
